@@ -1,130 +1,111 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import SectionHeader from '../components/SectionHeader.astro';
-import ImagePlaceholder from '../components/ImagePlaceholder.astro';
 
-const partner = {
-  name: "UNIKALO",
-  subtitle: "Fabricant Français de Peintures Bâtiment & Décoration",
-  company: "SCSO - Unikalo",
-  location: "18 avenue du Meilleur Ouvrier de France, 33700 Mérignac",
-  role: "Mécénat en nature — Fourniture exclusive de la peinture",
-  object: "Mise à disposition de la peinture nécessaire à la réalisation de l'œuvre",
-  framework: "Convention de partenariat et mécénat d'entreprise",
-  website: "https://www.unikalo.com",
-};
+// Tous les partenaires sont présentés à égalité : même carte, même taille, ordre alphabétique.
+// Pour en ajouter un : déposer le logo dans /public/images/partenaires/ et compléter ce tableau.
+interface Partner {
+  name: string;
+  subtitle: string;
+  logo?: string;
+  location?: string;
+  role: string;
+  website?: string;
+}
+
+const partners: Partner[] = [
+  {
+    name: 'GEDIMAT-BAFFET Matériaux',
+    subtitle: 'Négoce de matériaux de construction',
+    logo: '/images/partenaires/gedimat.png',
+    role: "Partenaire de la réalisation de l'œuvre",
+  },
+  {
+    name: 'UNIKALO',
+    subtitle: 'Fabricant français de peintures bâtiment & décoration',
+    logo: '/images/partenaires/unikalo.png',
+    location: 'Mérignac (33)',
+    role: "Mise à disposition de la peinture nécessaire à la réalisation de l'œuvre",
+    website: 'https://www.unikalo.com',
+  },
+  {
+    name: 'DESCAT SAS',
+    subtitle: 'Plâtrerie, isolation, peinture, ravalement',
+    logo: '/images/partenaires/descat.png',
+    role: "Partenaire de la réalisation de l'œuvre",
+  },
+  {
+    name: 'ARBOPAL',
+    subtitle: 'Emballages et palettes spéciales bois',
+    logo: '/images/partenaires/arbopal.png',
+    role: "Partenaire de la réalisation de l'œuvre",
+  },
+  {
+    name: 'LAMELLUX',
+    subtitle: 'Ébéniste agenceur depuis 1896',
+    logo: '/images/partenaires/lamellux.png',
+    role: "Partenaire de la réalisation de l'œuvre",
+  },
+  {
+    name: 'AREDEP REPRO',
+    subtitle: 'Reprographie & impression',
+    logo: '/images/partenaires/aredep-repro.jpg',
+    role: "Partenaire de la réalisation de l'œuvre",
+  },
+  {
+    name: 'PEPINIERES MIRAT',
+    subtitle: 'Pépinières',
+    logo: '/images/partenaires/pepinieres-mirat.png',
+    role: "Partenaire de la réalisation de l'œuvre",
+  },
+];
+
+const sortedPartners = [...partners].sort((a, b) => a.name.localeCompare(b.name, 'fr'));
 ---
 
-<Layout title="Partenariat UNIKALO — Patrick Laumond" currentPath="/partenaires">
+<Layout title="Partenaires — Patrick Laumond" currentPath="/partenaires">
   <div class="partners-page">
-    <!-- EN-TÊTE DE LA PAGE PARTENAIRE (STYLE ÉDITORIAL CLASSIQUE LAUMOND) -->
     <header class="partners-hero">
       <div class="main-container">
-        <div class="hero-top-badge">
-          <span class="category-name">Mécénat & Soutien Artistique</span>
-        </div>
-
         <h1 class="partners-main-title">
-          Partenaire Officiel
-          <span class="headline-sub">L'engagement d'UNIKALO aux côtés de Patrick Laumond</span>
+          Partenaires
+          <span class="headline-sub">Ils accompagnent « Le grand Mikado de la pensée humaine »</span>
         </h1>
 
         <p class="partners-lead-text">
-          Dans le cadre de la création monumentale de l'œuvre « Le grand Mikado de la pensée humaine », Patrick Laumond et le mouvement Métahiste s'associent à la maison UNIKALO. Nous exprimons notre sincère gratitude à leurs équipes pour leur soutien et la mise à disposition de l'ensemble de la peinture nécessaire à la concrétisation et à la réalisation de l'œuvre.
+          Patrick Laumond remercie chaleureusement l'ensemble des partenaires qui rendent possible la réalisation de l'œuvre « Le grand Mikado de la pensée humaine ».
         </p>
-
-        <div class="hero-media-wrapper">
-          <ImagePlaceholder
-            id="unikalo-hero"
-            aspectRatio="21 / 9"
-            altText="Présentation du projet Le grand Mikado de la pensée humaine et collaboration Unikalo"
-            caption="Concrétisation matérielle de l'œuvre « Le grand Mikado de la pensée humaine » soutenue par Unikalo."
-          />
-        </div>
       </div>
     </header>
 
-    <!-- SECTION MÉCÉNAT & COLLABORATION (STYLE GALERIE CONTEMPORAINE) -->
     <section class="partner-classic-section">
       <div class="main-container">
         <SectionHeader tag="h2">
-          Mécénat de Peinture & Réalisation Monumentale
+          Nos partenaires
         </SectionHeader>
 
-        <p class="section-description">
-          Soutien exclusif apporté à la réalisation matérielle de l'œuvre « Le grand Mikado de la pensée humaine ».
-        </p>
-
-        <!-- CARTOUCHE DE PARTENARIAT ÉPURÉ -->
-        <article class="partner-document">
-          <!-- En-tête du cartel : Logo + Identité -->
-          <div class="document-header">
-            <div class="document-brand">
-              <h3 class="document-title">{partner.name}</h3>
-              <p class="document-subtitle">{partner.subtitle}</p>
-            </div>
-
-            <div class="document-logo-frame">
-              <div class="logo-white-box">
-                <img
-                  src="/images/partenaires/unikalo.png"
-                  alt="Logo officiel UNIKALO"
-                  class="partner-logo-img"
-                />
+        <div class="partners-grid">
+          {sortedPartners.map((partner) => (
+            <article class="partner-card">
+              <div class="partner-logo-box">
+                {partner.logo ? (
+                  <img src={partner.logo} alt={`Logo ${partner.name}`} class="partner-logo-img" loading="lazy" />
+                ) : (
+                  <span class="partner-logo-fallback">{partner.name}</span>
+                )}
               </div>
-            </div>
-          </div>
-
-          <!-- Ligne de séparation fine -->
-          <div class="document-divider"></div>
-
-          <!-- Corps du texte éditorial -->
-          <div class="document-body">
-            <div class="document-text-column">
-              <h4 class="editorial-heading">L'alliance de la matière et de la pensée</h4>
-              <p class="editorial-paragraph">
-                La maison UNIKALO accompagne Patrick Laumond dans la création de son œuvre monumentale <em>« Le grand Mikado de la pensée humaine »</em> en mettant à sa disposition l'intégralité de la peinture nécessaire à sa concrétisation.
-              </p>
-              <p class="editorial-paragraph">
-                Ce mécénat en nature concrétise une alliance d'excellence entre savoir-faire industriel français et vision artistique métahiste. Il permet à l'artiste de déployer ses recherches de tensions spatiales et de résonances chromatiques avec des matières professionnelles de haute tenue technique.
-              </p>
-            </div>
-
-            <!-- Cartel technique d'exposition (Notice de mécénat) -->
-            <aside class="document-cartel">
-              <h5 class="cartel-heading">Notice de Partenariat</h5>
-              <dl class="cartel-list">
-                <div class="cartel-row">
-                  <dt class="cartel-term">Partenaire</dt>
-                  <dd class="cartel-desc">{partner.company}</dd>
-                </div>
-                <div class="cartel-row">
-                  <dt class="cartel-term">Implantation</dt>
-                  <dd class="cartel-desc">{partner.location}</dd>
-                </div>
-                <div class="cartel-row">
-                  <dt class="cartel-term">Nature du soutien</dt>
-                  <dd class="cartel-desc">{partner.role}</dd>
-                </div>
-                <div class="cartel-row">
-                  <dt class="cartel-term">Cadre</dt>
-                  <dd class="cartel-desc">{partner.framework}</dd>
-                </div>
-              </dl>
-
-              <div class="cartel-action">
-                <a
-                  href={partner.website}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="link-partner-external"
-                >
-                  Consulter unikalo.com ↗
+              <h3 class="partner-name">{partner.name}</h3>
+              <p class="partner-subtitle">{partner.subtitle}</p>
+              <p class="partner-role">{partner.role}</p>
+              {partner.location && <p class="partner-location">{partner.location}</p>}
+              {partner.website && (
+                <a href={partner.website} target="_blank" rel="noopener noreferrer" class="link-partner-external">
+                  Site web ↗
                 </a>
-              </div>
-            </aside>
-          </div>
-        </article>
+              )}
+            </article>
+          ))}
+        </div>
       </div>
     </section>
   </div>
@@ -205,187 +186,81 @@ const partner = {
     margin-bottom: clamp(2rem, 4vw, 3.5rem);
   }
 
-  // --- Document de Partenariat (Cartel de Galerie) ---
-  .partner-document {
-    background-color: $color-white;
-    border: 1px solid $color-border;
-    border-radius: 0;
-    padding: clamp(2rem, 4vw, 3.5rem);
-    box-shadow: none;
-  }
-
-  .document-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: $spacing-xl;
-    flex-wrap: wrap;
-
-    .document-brand {
-      flex: 1;
-      min-width: 260px;
-    }
-
-    .document-title {
-      font-size: clamp(1.8rem, 3vw, 2.4rem);
-      font-weight: $font-weight-light;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: $color-text;
-      margin: $spacing-xs 0 0.35rem 0;
-      line-height: 1.15;
-    }
-
-    .document-subtitle {
-      font-size: 0.98rem;
-      color: $color-text-light;
-      margin: 0;
-      letter-spacing: 0.02em;
-    }
-
-    .document-logo-frame {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: $spacing-xs;
-
-      @media (max-width: 600px) {
-        align-items: flex-start;
-        width: 100%;
-      }
-
-      .logo-white-box {
-        border: 1px solid $color-border-light;
-        border-radius: 0;
-        padding: 0.85rem 1.6rem;
-        background-color: $color-white;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-
-        .partner-logo-img {
-          height: 38px;
-          width: auto;
-          max-width: 160px;
-          object-fit: contain;
-        }
-      }
-    }
-  }
-
-  .document-divider {
-    height: 1px;
-    background-color: $color-border-light;
-    margin: clamp(1.5rem, 3vw, 2.5rem) 0;
-  }
-
-  // Corps du document
-  .document-body {
+  // --- Grille de partenaires (tous à égalité) ---
+  .partners-grid {
     display: grid;
-    grid-template-columns: 1fr 340px;
-    gap: clamp(2rem, 4vw, 3.5rem);
-
-    @media (max-width: 860px) {
-      grid-template-columns: 1fr;
-    }
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: clamp(1.25rem, 2.5vw, 2rem);
   }
 
-  .document-text-column {
-    .editorial-heading {
-      font-size: 1.15rem;
-      font-weight: $font-weight-medium;
-      color: $color-text;
-      letter-spacing: 0.02em;
-      margin: 0 0 $spacing-md 0;
-    }
-
-    .editorial-paragraph {
-      font-size: 1rem;
-      line-height: 1.8;
-      color: $color-text;
-      margin: 0 0 $spacing-md 0;
-
-      &:last-child {
-        margin-bottom: 0;
-      }
-    }
-  }
-
-  // Cartel technique (style cartel d'exposition sobre)
-  .document-cartel {
-    border-left: 1px solid $color-border-light;
-    padding-left: clamp(1.5rem, 3vw, 2.5rem);
+  .partner-card {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    gap: $spacing-xs;
+    background-color: $color-white;
+    border: 1px solid $color-border;
+    padding: clamp(1.5rem, 3vw, 2rem);
+  }
 
-    @media (max-width: 860px) {
-      border-left: none;
-      border-top: 1px solid $color-border-light;
-      padding-left: 0;
-      padding-top: $spacing-lg;
+  .partner-logo-box {
+    height: 90px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: $spacing-sm;
+    border-bottom: 1px solid $color-border-light;
+    padding-bottom: $spacing-sm;
+
+    .partner-logo-img {
+      max-height: 60px;
+      max-width: 180px;
+      width: auto;
+      object-fit: contain;
     }
 
-    .cartel-heading {
-      font-size: 0.78rem;
-      font-weight: $font-weight-semibold;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: $color-primary;
-      margin: 0 0 $spacing-md 0;
-      padding-bottom: 0.35rem;
-      border-bottom: 1px solid $color-border-light;
-    }
-
-    .cartel-list {
-      display: flex;
-      flex-direction: column;
-      gap: $spacing-md;
-      margin: 0 0 $spacing-xl 0;
-    }
-
-    .cartel-row {
-      display: flex;
-      flex-direction: column;
-      gap: 0.2rem;
-    }
-
-    .cartel-term {
-      font-size: 0.72rem;
-      font-weight: $font-weight-semibold;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
+    .partner-logo-fallback {
+      font-size: 1.1rem;
+      letter-spacing: 0.1em;
       color: $color-muted-dark;
     }
+  }
 
-    .cartel-desc {
-      font-size: 0.88rem;
-      color: $color-text;
-      line-height: 1.45;
-      margin: 0;
-    }
+  .partner-name {
+    font-size: 1.15rem;
+    font-weight: $font-weight-medium;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: $color-text;
+    margin: 0;
+  }
 
-    .cartel-action {
-      margin-top: auto;
-      padding-top: $spacing-md;
-    }
+  .partner-subtitle,
+  .partner-location {
+    font-size: 0.85rem;
+    color: $color-text-light;
+    margin: 0;
+  }
 
-    .link-partner-external {
-      display: inline-block;
-      font-size: 0.82rem;
-      font-weight: $font-weight-medium;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: $color-primary;
-      text-decoration: none;
-      border-bottom: 1px solid $color-primary;
-      padding-bottom: 2px;
-      transition: color $transition-fast, border-color $transition-fast;
+  .partner-role {
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: $color-text;
+    margin: $spacing-xs 0;
+  }
 
-      &:hover {
-        color: $color-primary-dark;
-        border-color: $color-primary-dark;
-      }
+  .link-partner-external {
+    margin-top: auto;
+    padding-top: $spacing-sm;
+    align-self: flex-start;
+    font-size: 0.8rem;
+    font-weight: $font-weight-medium;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: $color-primary;
+    text-decoration: none;
+
+    &:hover {
+      color: $color-primary-dark;
     }
   }
 </style>

@@ -4,6 +4,7 @@ import SectionHeader from '../components/SectionHeader.astro';
 import ImagePlaceholder from '../components/ImagePlaceholder.astro';
 import { supabase } from '../db/supabase';
 import { parseImageUrls } from '../data/artworks';
+import { affiches } from '../data/affiches-temoignages';
 
 interface TimelineImageItem {
   year: string;
@@ -48,7 +49,7 @@ if (supabase) {
 const categoryGroups: TimelineCategoryGroup[] = [
   {
     key: 'dessins',
-    label: 'Les Dessins',
+    label: 'Dessins',
     subtitle: "Réflexion initiale née de l'imagination de Patrick Laumond",
     year: '2023',
     categoryIds: [12, 15],
@@ -68,7 +69,7 @@ const categoryGroups: TimelineCategoryGroup[] = [
   },
   {
     key: 'transcriptions',
-    label: 'La Transcription',
+    label: 'Transcriptions',
     subtitle: "Définir l'œuvre dans l'espace",
     year: '2023',
     categoryIds: [9],
@@ -99,7 +100,7 @@ const categoryGroups: TimelineCategoryGroup[] = [
   },
   {
     key: 'archetypes',
-    label: 'Les Archétypes',
+    label: 'Prototypes',
     subtitle: "Prototype de l'œuvre finale",
     year: '2024',
     categoryIds: [10, 13],
@@ -130,7 +131,7 @@ const categoryGroups: TimelineCategoryGroup[] = [
   },
   {
     key: 'deploiements',
-    label: 'Le Déploiement',
+    label: 'Déploiement',
     subtitle: "Mise en place de l'œuvre in situ",
     year: '2027',
     categoryIds: [11, 14],
@@ -178,7 +179,7 @@ const activeCategoryGroups = categoryGroups.filter((g) => g.items.length > 0 || 
         </h1>
 
         <p class="hero-lead-text">
-          Cette chronologie retrace le cheminement de l'œuvre « Le grand Mikado de la pensée humaine », partant de l'idée première jusqu'à sa réalisation : <strong>les dessins</strong>, réflexion initiale née de l'imagination de Patrick Laumond ; <strong>les transcriptions</strong>, qui viennent définir l'œuvre dans l'espace ; <strong>les archétypes</strong>, conçus comme le prototype de l'œuvre finale ; et enfin <strong>le déploiement</strong>, marquant la mise en place de l'œuvre in situ.
+          Cette chronologie retrace le cheminement de l'œuvre « Le grand Mikado de la pensée humaine », partant de l'idée première jusqu'à sa réalisation : <strong>les dessins</strong>, réflexion initiale née de l'imagination de Patrick Laumond ; <strong>les transcriptions</strong>, qui viennent définir l'œuvre dans l'espace ; <strong>les prototypes</strong>, qui préfigurent l'œuvre finale ; et enfin <strong>le déploiement</strong>, marquant la mise en place de l'œuvre in situ.
         </p>
 
         <div class="hero-cta-group">
@@ -199,7 +200,6 @@ const activeCategoryGroups = categoryGroups.filter((g) => g.items.length > 0 || 
           s3Key="metahism/laumomd.jpg"
           aspectRatio="4 / 3"
           altText="Patrick Laumond"
-          caption="Patrick Laumond"
           title="Patrick Laumond"
           year="2024"
         />
@@ -218,8 +218,6 @@ const activeCategoryGroups = categoryGroups.filter((g) => g.items.length > 0 || 
 
       <!-- Conteneur Chronologie Verticale regroupée par Catégorie -->
       <div class="vertical-timeline">
-        <div class="timeline-axis-line"></div>
-
         {activeCategoryGroups.map((group) => (
           <div class="timeline-category-group">
             <!-- Titre de catégorie aligné à droite (visuel identique au bouton principal) -->
@@ -281,7 +279,6 @@ const activeCategoryGroups = categoryGroups.filter((g) => g.items.length > 0 || 
                         s3Key={step.s3Key}
                         aspectRatio="16 / 10"
                         altText={step.imageCaption}
-                        caption={step.imageCaption}
                         title={step.title}
                         year={step.year}
                         dimensions={step.dimensions}
@@ -298,6 +295,23 @@ const activeCategoryGroups = categoryGroups.filter((g) => g.items.length > 0 || 
       </div>
     </div>
   </section>
+
+  {affiches.length > 0 && (
+    <section id="affiches" class="affiches-section">
+      <div class="main-container">
+        <div class="section-intro">
+          <SectionHeader tag="h2" accent="green">Affiches</SectionHeader>
+        </div>
+        <div class="affiches-grid">
+          {affiches.map((affiche) => (
+            <a href={affiche.src} target="_blank" rel="noopener noreferrer" class="affiche-item">
+              <img src={affiche.src} alt={affiche.alt} loading="lazy" decoding="async" />
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
 </Layout>
 
 <style lang="scss">
@@ -372,9 +386,15 @@ const activeCategoryGroups = categoryGroups.filter((g) => g.items.length > 0 || 
     @include gallery-button-secondary($color-primary, $color-border-strong);
   }
 
+  // Photo de Patrick Laumond réduite d'1/4 (75 % de la colonne)
   .hero-visual-block {
     position: relative;
-    width: 100%;
+    width: 75%;
+    justify-self: center;
+
+    @include respond-to('tablet') {
+      width: 75%;
+    }
   }
 
   .visual-tag-top {
@@ -395,20 +415,9 @@ const activeCategoryGroups = categoryGroups.filter((g) => g.items.length > 0 || 
   .vertical-timeline {
     position: relative;
     width: 100%;
-    max-width: 860px;
+    max-width: 1120px;
     margin: 0 auto;
     padding: $spacing-xl 0;
-  }
-
-  // Axe vertical central
-  .timeline-axis-line {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: 50%;
-    width: 2px;
-    background-color: $color-border;
-    transform: translateX(-50%);
   }
 
   .timeline-category-group {
@@ -490,17 +499,15 @@ const activeCategoryGroups = categoryGroups.filter((g) => g.items.length > 0 || 
     }
   }
 
+  // Photos affichées sans cadre blanc ni bordure
   .timeline-media-card {
     position: relative;
     z-index: 5;
     width: 100%;
-    background-color: $color-white;
-    border: 1px solid $color-border;
-    padding: clamp(1rem, 2.5vw, 1.75rem);
-    transition: border-color $transition-fast;
 
-    &:hover {
-      border-color: $color-primary;
+    :global(.image-frame) {
+      border: none;
+      background-color: transparent;
     }
   }
 
@@ -604,6 +611,34 @@ const activeCategoryGroups = categoryGroups.filter((g) => g.items.length > 0 || 
         margin-top: -0.6rem;
         user-select: none;
       }
+    }
+  }
+
+  // --- Affiches ---
+  .affiches-section {
+    background-color: $color-background;
+    @include section-padding;
+    @include green-accent-scope;
+  }
+
+  .affiches-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: clamp(1rem, 2.5vw, 2rem);
+  }
+
+  .affiche-item {
+    display: block;
+    transition: opacity $transition-fast;
+
+    &:hover {
+      opacity: 0.85;
+    }
+
+    img {
+      width: 100%;
+      height: auto;
+      display: block;
     }
   }
 
